@@ -9,6 +9,33 @@ _Estas instrucciones tambien estan disponibles en [espanol](./README.es.md)._
 
 ---
 
+## Run the TrackFlow page locally
+
+From the repository root, start a static server with:
+
+```bash
+npx --yes http-server . -a 0.0.0.0 -p 8000
+```
+
+Open `http://localhost:8000` locally, or use the forwarded port 8000 in Codespaces.
+
+The page uses Tailwind CSS v4 through its browser CDN for prototyping, so styling
+requires an internet connection. For production, compile Tailwind CSS instead.
+
+Open `application.html` through the Apply navigation link for the job application
+demo. It validates required fields locally but does not send or save applications;
+a backend must be connected before accepting real applicant information.
+
+`validation.js` checks all application controls using native HTML constraints,
+rejects whitespace-only required values, checks phone numbers for 7 to 15 digits,
+and requires HTTPS for nonempty portfolio links. Optional fields may be left blank.
+Validation runs only when checking the application. Typing, changing fields, or
+leaving a field does not trigger validation; editing clears that field's old error.
+Field-specific inline errors are associated with their controls using
+`aria-describedby` and announced through polite live regions.
+A valid form check displays a green success message for the simulated submission;
+editing a field clears it. No applicant data is sent or saved.
+
 ## Purpose
 
 This repository is the **starter template** for transversal projects. You will work on real company scenarios (Brasaland, TrackFlow, Nexova), building deliverables that map to course milestones (Web, Programming, Backend, Telemetry, RAG, Agents, Workflows, Real-time).
